@@ -1,8 +1,6 @@
 # Hansen solubility parameters in MPa^1/2 at 25 C, molar mass in g/mol and density in g/cm3 at 25 C.
 # Molar volume is taken as molar mass / density. R0 is the interaction radius, for polymers only.
 # Liquids: Hansen, C. M. Hansen Solubility Parameters: A User's Handbook, 2nd ed. CRC Press, 2007, Table A.1.
-#   Ethanol, methanol, 2-propanol, water, toluene, butanone, chloroform and acetone were cross-checked against
-#   the table of Stenutz (stenutz.eu/chem/hansen.php, given there in (cal/cm3)^1/2).
 #   n-Heptane and ethylene glycol agree with Table 1 of Bubmann et al., Materials 15 (2022) 4114.
 # PMMA: Hansen (2007), as given by Li, Li, Li, Rong and Fang, RSC Adv. 4 (2014), DOI 10.1039/C4RA03657C,
 #   with the interaction radius 8.59 MPa^1/2.
