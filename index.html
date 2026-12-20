@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flory-Huggins ternary phase diagram calculator | Hashim Ishaque</title>
-<meta name="description" content="Ternary phase diagrams for membrane casting: Flory-Huggins binodal, spinodal, tie-lines, dope cloud point and coagulation bath mixing line. CSV download.">
+<meta name="description" content="Ternary phase diagrams for membrane casting: Flory-Huggins binodal, spinodal, tie-lines, dope cloud point, bath mixing line and 20 cited casting recipes.">
 <meta name="author" content="Hashim Ishaque">
 <link rel="canonical" href="https://hashimishaque.com/ternary-phase-diagrams/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hashim Ishaque">
 <meta property="og:title" content="Ternary phase diagrams for polymer, solvent and non-solvent systems">
-<meta property="og:description" content="Ternary phase diagrams for membrane casting: Flory-Huggins binodal, spinodal, tie-lines, dope cloud point and coagulation bath mixing line. CSV download.">
+<meta property="og:description" content="Ternary phase diagrams for membrane casting: Flory-Huggins binodal, spinodal, tie-lines, dope cloud point, bath mixing line and 20 cited casting recipes.">
 <meta property="og:url" content="https://hashimishaque.com/ternary-phase-diagrams/">
 <meta property="og:image" content="https://hashimishaque.com/ternary-phase-diagrams/social.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
    "@id": "https://hashimishaque.com/ternary-phase-diagrams/",
    "url": "https://hashimishaque.com/ternary-phase-diagrams/",
    "name": "Ternary phase diagrams for polymer, solvent and non-solvent systems",
-   "description": "Ternary phase diagrams for membrane casting: Flory-Huggins binodal, spinodal, tie-lines, dope cloud point and coagulation bath mixing line. CSV download.",
+   "description": "Ternary phase diagrams for membrane casting: Flory-Huggins binodal, spinodal, tie-lines, dope cloud point, bath mixing line and 20 cited casting recipes.",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://hashimishaque.com/#website"
@@ -70,7 +70,7 @@
      "sameAs": "https://en.wikipedia.org/wiki/Synthetic_membrane"
     }
    ],
-   "keywords": "ternary phase diagram, Flory-Huggins, binodal, spinodal, tie-line, critical point, cloud point, phase inversion, membrane casting, polymer solution, casting solution, coagulation bath, Hereon, PAN, PES, PVDF, PEI, macrovoids, porosity, PVP, PEG, CSV, Hansen solubility parameters, RED, environmental stress cracking, PMMA, wafer cleaning, particle removal",
+   "keywords": "ternary phase diagram, Flory-Huggins, binodal, spinodal, tie-line, critical point, cloud point, phase inversion, membrane casting, polymer solution, casting solution, coagulation bath, Hereon, PAN, PES, PVDF, PEI, macrovoids, porosity, PVP, PEG, CSV, casting recipes, polysulfone, polyethersulfone, recipe library, Hansen solubility parameters, RED, environmental stress cracking, PMMA, wafer cleaning, particle removal",
    "breadcrumb": {
     "@id": "https://hashimishaque.com/ternary-phase-diagrams/#breadcrumb"
    }
@@ -79,7 +79,7 @@
    "@type": "SoftwareSourceCode",
    "@id": "https://hashimishaque.com/ternary-phase-diagrams/#code",
    "name": "Ternary phase diagrams",
-   "description": "Ternary phase diagrams for membrane casting: Flory-Huggins binodal, spinodal, tie-lines, dope cloud point and coagulation bath mixing line. CSV download.",
+   "description": "Ternary phase diagrams for membrane casting: Flory-Huggins binodal, spinodal, tie-lines, dope cloud point, bath mixing line and 20 cited casting recipes.",
    "url": "https://hashimishaque.com/ternary-phase-diagrams/",
    "codeRepository": "https://github.com/hashimishaque-platform/ternary-phase-diagrams",
    "programmingLanguage": [
@@ -235,11 +235,12 @@ test a composition. For the two Torlon systems with 2-propanol the parameters ar
 published cloud points (Ishaque 2020). For the other systems they are rough estimates.
 </p>
 <p class="text">
-<b>About the data.</b> The only measured data on this page are nine published cloud points for
-Torlon 4000HV with 2-propanol (Ishaque 2020), shown as squares for the two Torlon systems.
-Everything else comes from theory and handbook values: the Flory-Huggins model, interaction
+<b>About the data.</b> The only measured data in the calculator are nine published cloud points
+for Torlon 4000HV with 2-propanol (Ishaque 2020), shown as squares for the two Torlon systems.
+The diagrams come from theory and handbook values: the Flory-Huggins model, interaction
 parameters estimated from published Hansen solubility parameters, and rough estimates for the
-other systems.
+other systems. The Recipe library quotes the porosity, flux and structure reported in other
+published papers, each with its source; none of these values is used in the calculation.
 </p>
 
 <hr>
@@ -453,6 +454,34 @@ from the Casting box. Everything else is a direction taken from the papers above
 not invent target values inside these ranges; the right value depends on the film thickness, the
 temperature and the kinetics, and has to be found by experiment.
 </p>
+
+<h2 id="recipe-library">Recipe library</h2>
+<p>
+The table lists published casting recipes for PES, PSf, PVDF and PAN. Each row is one membrane
+from one paper. The dope, the bath, the structure and the porosity or flux are copied from that
+paper; where the paper gives a value only for a whole series, the row says so. Fluxes are
+measured at different pressures and on different set-ups, so compare them with care. PWF is the
+pure water flux.
+</p>
+<p>
+The link in the last column shows the recipe on the diagram. It selects the polymer, the solvent
+and water, and puts the dope into the Casting box with a pure water bath. The diagram has three
+components, so an additive is counted as solvent, and a bath with alcohol is drawn as pure
+water. The diagrams for these systems use rough estimates of χ, so the picture shows the
+tendency, not the exact cloud point.
+</p>
+<form id="lib-form" class="small" onsubmit="return false">
+<label for="lib-p">Polymer</label> <select id="lib-p"><option value="">all</option></select>
+<label for="lib-s">Solvent</label> <select id="lib-s"><option value="">all</option></select>
+<label for="lib-a">Additive</label> <select id="lib-a"><option value="">all</option><option value="none">none</option><option value="some">with additive</option></select>
+</form>
+<p class="small" id="lib-count" aria-live="polite"></p>
+<div class="scroll">
+<table class="data left" id="lib-table">
+<tr><th>Polymer</th><th>Dope (wt %)</th><th>Bath</th><th>Film</th><th>Reported structure</th><th>Porosity or flux</th><th>Source</th><th>Diagram</th></tr>
+</table>
+</div>
+<p class="small" id="lib-note" aria-live="polite"></p>
 
 <h2>Porosity</h2>
 <p>
@@ -761,6 +790,19 @@ two-phase region starts on that side.
 <li>Li, L.; Li, R.; Li, M.; Rong, Z.; Fang, T. Theoretical selection of solvent for production of electrospun PMMA fibers with wrinkled surfaces. <i>RSC Adv.</i> 4 (2014). <a href="https://doi.org/10.1039/C4RA03657C" target="_blank" rel="noopener">doi:10.1039/C4RA03657C</a></li>
 <li>Moukrati, M. Controlled cracking-induced delamination for polymer-based cleaning. Abstract, SEMI Surface Preparation and Cleaning Conference (SPCC). STMicroelectronics and Laboratoire Interdisciplinaire de Physique. <a href="https://www.semi.org/en/spcc-speaker-bio-abstract-mona-moukrati" target="_blank" rel="noopener">semi.org</a>, accessed 29 November 2026.</li>
 <li>Hansen, C. M. <i>Hansen Solubility Parameters: A User's Handbook,</i> 2nd ed. CRC Press, 2007.</li>
+<li>Grylewicz, A.; Szymański, K.; Darowna, D.; Mozia, S. Influence of polymer solvents on the properties of halloysite-modified polyethersulfone membranes prepared by wet phase inversion. <i>Molecules</i> 26 (2021) 2768. <a href="https://doi.org/10.3390/molecules26092768" target="_blank" rel="noopener">doi:10.3390/molecules26092768</a></li>
+<li>Shahmirzadi, M. A. A.; Hosseini, S. S.; Ruan, G.; Tan, N. R. Tailoring PES nanofiltration membranes through systematic investigations of prominent design, fabrication and operational parameters. <i>RSC Adv.</i> 5 (2015) 49080 to 49097. <a href="https://doi.org/10.1039/C5RA05985B" target="_blank" rel="noopener">doi:10.1039/C5RA05985B</a></li>
+<li>Nwafor, N. P.; Moutloali, R. M.; Sikhwivhilu, K.; Familoni, O. B.; Adams, L. A. Antifouling polyethersulfone-petrol soot nanoparticles composite ultrafiltration membrane for dye removal in wastewater. <i>Membranes</i> 11 (2021) 361. <a href="https://doi.org/10.3390/membranes11050361" target="_blank" rel="noopener">doi:10.3390/membranes11050361</a></li>
+<li>Plisko, T. V.; Bildyukevich, A. V.; Burts, K. S.; Hliavitskaya, T. A.; Penkova, A. V.; Ermakov, S. S.; Ulbricht, M. Modification of polysulfone ultrafiltration membranes via addition of anionic polyelectrolyte based on acrylamide and sodium acrylate to the coagulation bath to improve antifouling performance in water treatment. <i>Membranes</i> 10 (2020) 264. <a href="https://doi.org/10.3390/membranes10100264" target="_blank" rel="noopener">doi:10.3390/membranes10100264</a></li>
+<li>Alasfar, R. H.; Kochkodan, V.; Ahzi, S.; Barth, N.; Koç, M. Preparation and characterization of polysulfone membranes reinforced with cellulose nanofibers. <i>Polymers</i> 14 (2022) 3317. <a href="https://doi.org/10.3390/polym14163317" target="_blank" rel="noopener">doi:10.3390/polym14163317</a></li>
+<li>Ravishankar, H.; Christy, J.; Jegatheesan, V. Graphene oxide (GO)-blended polysulfone (PSf) ultrafiltration membranes for lead ion rejection. <i>Membranes</i> 8 (2018) 77. <a href="https://doi.org/10.3390/membranes8030077" target="_blank" rel="noopener">doi:10.3390/membranes8030077</a></li>
+<li>Prihandana, G. S.; Sriani, T.; Muthi'ah, A. D.; Musa, S. N.; Jamaludin, M. F.; Mahardika, M. Antibacterial activity of silver nanoflake (SNF)-blended polysulfone ultrafiltration membrane. <i>Polymers</i> 14 (2022) 3600. <a href="https://doi.org/10.3390/polym14173600" target="_blank" rel="noopener">doi:10.3390/polym14173600</a></li>
+<li>Ahn, M.; Cho, H.; Choi, Y.; Lee, S.; Lee, S. Analysis of polyvinylidene fluoride membranes fabricated for membrane distillation. <i>Membranes</i> 11 (2021) 437. <a href="https://doi.org/10.3390/membranes11060437" target="_blank" rel="noopener">doi:10.3390/membranes11060437</a></li>
+<li>Mulyati, S.; Aprilia, S.; Muchtar, S.; Syamsuddin, Y.; Rosnelly, C. M.; Bilad, M. R.; Samsuri, S.; Ismail, N. M. Fabrication of polyvinylidene difluoride membrane with enhanced pore and filtration properties by using tannic acid as an additive. <i>Polymers</i> 14 (2022) 186. <a href="https://doi.org/10.3390/polym14010186" target="_blank" rel="noopener">doi:10.3390/polym14010186</a></li>
+<li>Tüfekci, M.; Güneş Durak, S.; Pir, İ.; Ormancı Acar, T.; Türkoğlu Demirkol, G.; Tüfekci, N. Manufacturing, characterisation and mechanical analysis of polyacrylonitrile membranes. <i>Polymers</i> 12 (2020) 2378. <a href="https://doi.org/10.3390/polym12102378" target="_blank" rel="noopener">doi:10.3390/polym12102378</a></li>
+<li>Acarer, S.; Pir, İ.; Tüfekci, M.; Erkoç, T.; Öztekin, V.; Dikicioğlu, C.; Türkoğlu Demirkol, G.; Güneş Durak, S.; Özçoban, M. Ş.; Temelli Çoban, T. Y.; Çavuş, S.; Tüfekci, N. Characterisation and mechanical modelling of polyacrylonitrile-based nanocomposite membranes reinforced with silica nanoparticles. <i>Nanomaterials</i> 12 (2022) 3721. <a href="https://doi.org/10.3390/nano12213721" target="_blank" rel="noopener">doi:10.3390/nano12213721</a></li>
+<li>Yushkin, A.; Basko, A.; Balynin, A.; Efimov, M.; Lebedeva, T.; Ilyasova, A.; Pochivalov, K.; Volkov, A. Effect of acetone as co-solvent on fabrication of polyacrylonitrile ultrafiltration membranes by non-solvent induced phase separation. <i>Polymers</i> 14 (2022) 4603. <a href="https://doi.org/10.3390/polym14214603" target="_blank" rel="noopener">doi:10.3390/polym14214603</a></li>
+<li>Diwan, T.; Abudi, Z. N.; Al-Furaiji, M. H.; Nijmeijer, A. A competitive study using electrospinning and phase inversion to prepare polymeric membranes for oil removal. <i>Membranes</i> 13 (2023) 474. <a href="https://doi.org/10.3390/membranes13050474" target="_blank" rel="noopener">doi:10.3390/membranes13050474</a></li>
 <li>Mulder, M. <i>Basic Principles of Membrane Technology,</i> 2nd ed. Kluwer, 1996.</li>
 <li>Ishaque, H. Development of novel polymeric/inorganic composite membranes for the application in gas phase membrane reactors. Master's thesis, Technische Universität Hamburg, 2020. Figure 36 (cloud points). <a href="https://publications.hereon.de/id/38756/" target="_blank" rel="noopener">publications.hereon.de/id/38756</a></li>
 </ol>
@@ -1942,6 +1984,60 @@ updateStatus();
 syncInputs();
 buildValidation();
 redraw();
+
+// ---------- recipe library (published recipes, data/recipes.csv) ----------
+const RECIPES = [{"id": "grylewicz-dmac", "polymer": "PES", "grade": "Ultrason E6020P", "polymer_wt": 15.0, "solvent": "DMAc", "additive": "none", "nonsolvent": "water", "bath": "Pure water, 20 °C", "form": "Flat sheet, knife gap 0.1 mm", "structure": "Finger-like pores in the upper part, large voids in the bottom part", "result": "PWF 714 L/(m² h) at 3 bar", "source": "Grylewicz et al. 2021", "doi": "10.3390/molecules26092768"}, {"id": "grylewicz-nmp", "polymer": "PES", "grade": "Ultrason E6020P", "polymer_wt": 15.0, "solvent": "NMP", "additive": "none", "nonsolvent": "water", "bath": "Pure water, 20 °C", "form": "Flat sheet, knife gap 0.1 mm", "structure": "Finger-like pores in the upper part, large voids in the bottom part", "result": "PWF 592 L/(m² h) at 3 bar", "source": "Grylewicz et al. 2021", "doi": "10.3390/molecules26092768"}, {"id": "shahmirzadi-24", "polymer": "PES", "grade": "Ultrason E6020P", "polymer_wt": 24.0, "solvent": "DMAc", "additive": "none", "nonsolvent": "water", "bath": "Pure water, 20 °C", "form": "Flat sheet, knife gap 200 µm", "structure": "Finger-like macrovoids", "result": "Porosity 58.9 %; PWF 38.35 L/(m² h) at 10 bar", "source": "Shahmirzadi et al. 2015", "doi": "10.1039/C5RA05985B"}, {"id": "shahmirzadi-30", "polymer": "PES", "grade": "Ultrason E6020P", "polymer_wt": 30.0, "solvent": "NMP", "additive": "none", "nonsolvent": "water", "bath": "Pure water, 20 °C", "form": "Flat sheet, knife gap 200 µm", "structure": "More sponge-like at higher polymer content (series trend)", "result": "Porosity 46.2 %; PWF 1.24 L/(m² h) at 10 bar", "source": "Shahmirzadi et al. 2015", "doi": "10.1039/C5RA05985B"}, {"id": "shahmirzadi-meoh", "polymer": "PES", "grade": "Ultrason E6020P", "polymer_wt": 24.0, "solvent": "DMAc", "additive": "none", "nonsolvent": "water", "bath": "Water and methanol 50 / 50 by volume", "form": "Flat sheet, knife gap 200 µm", "structure": "Not described for this membrane", "result": "Porosity 52.7 %; PWF 29.15 L/(m² h) at 10 bar", "source": "Shahmirzadi et al. 2015", "doi": "10.1039/C5RA05985B"}, {"id": "nwafor-m0", "polymer": "PES", "grade": "Mw about 58000", "polymer_wt": 18.0, "solvent": "NMP", "additive": "PVP (Mw about 40000), 2 wt %", "nonsolvent": "water", "bath": "Deionised water, after 30 s in air", "form": "Flat sheet, blade gap 150 µm", "structure": "Skin layer over a thick finger-like spongy sublayer", "result": "PWF 133.06 L/(m² h) at 100 kPa", "source": "Nwafor et al. 2021", "doi": "10.3390/membranes11050361"}, {"id": "plisko-a25", "polymer": "PSf", "grade": "Ultrason S 6010", "polymer_wt": 18.0, "solvent": "DMAc", "additive": "PEG 400, 15 wt %", "nonsolvent": "water", "bath": "Water, 25 °C", "form": "Flat sheet, blade gap 250 µm", "structure": "Anisotropic, wide elongated macrovoids near the bottom layer", "result": "PWF 643.2 L/(m² h) at 1 bar", "source": "Plisko et al. 2020", "doi": "10.3390/membranes10100264"}, {"id": "alasfar-m1", "polymer": "PSf", "grade": "Mw about 35000", "polymer_wt": 18.0, "solvent": "DMAc", "additive": "none", "nonsolvent": "water", "bath": "Deionised water, room temperature", "form": "Flat sheet, knife gap 200 µm", "structure": "Finger-like macropores (series)", "result": "Porosity 84 %", "source": "Alasfar et al. 2022", "doi": "10.3390/polym14163317"}, {"id": "ravishankar-1", "polymer": "PSf", "grade": "Mw about 35000", "polymer_wt": 15.0, "solvent": "NMP", "additive": "none", "nonsolvent": "water", "bath": "Deionised water with 5 % ethanol, 20 to 30 °C", "form": "Flat sheet, cast 200 µm", "structure": "Dense top layer on a porous, finger-like layer", "result": "Permeance 25.7 L/(m² h bar)", "source": "Ravishankar et al. 2018", "doi": "10.3390/membranes8030077"}, {"id": "prihandana-0", "polymer": "PSf", "grade": "Udel P-3500", "polymer_wt": 22.0, "solvent": "NMP", "additive": "none", "nonsolvent": "water", "bath": "Pure water", "form": "Flat sheet, cast 200 µm", "structure": "Finger-like with a dense skin (method)", "result": "PWF 88 L/(m² h bar) at 2 bar", "source": "Prihandana et al. 2022", "doi": "10.3390/polym14173600"}, {"id": "ali-pr01", "polymer": "PVDF", "grade": "Solef 6020 18 wt % and PVDF-HFP Solef 21015 2 wt %", "polymer_wt": 20.0, "solvent": "NMP", "additive": "none", "nonsolvent": "water", "bath": "30 % 2-propanol in water, 10 °C, after 90 s in air", "form": "Flat sheet, knife 400 µm", "structure": "Finger-like top layer, spongy and globular bottom layer", "result": "Porosity 40.95 %; permeance 11.91 L/(m² h bar)", "source": "Ali et al. 2018", "doi": "10.3390/membranes8010013"}, {"id": "ahn-s1", "polymer": "PVDF", "grade": "Mw 530000", "polymer_wt": 14.0, "solvent": "DMF", "additive": "none", "nonsolvent": "water", "bath": "Deionised water", "form": "Flat sheet, 300 µm", "structure": "Asymmetric, finger-like and sponge-like regions", "result": "Porosity 85.4 %", "source": "Ahn et al. 2021", "doi": "10.3390/membranes11060437"}, {"id": "ahn-s6", "polymer": "PVDF", "grade": "Mw 530000", "polymer_wt": 16.0, "solvent": "DMF", "additive": "LiCl, 3 wt %", "nonsolvent": "water", "bath": "Water and ethanol 80 / 20 by volume", "form": "Flat sheet, 300 µm", "structure": "Ethanol in the bath gave smaller finger-like structures and larger sponge-like regions", "result": "Porosity 81.9 %", "source": "Ahn et al. 2021", "doi": "10.3390/membranes11060437"}, {"id": "mulyati-m0", "polymer": "PVDF", "grade": "Mw about 534000", "polymer_wt": 15.0, "solvent": "DMAc", "additive": "none", "nonsolvent": "water", "bath": "Distilled water", "form": "Flat sheet, wet thickness 300 µm", "structure": "Asymmetric, dense top layer and porous bottom layer", "result": "Porosity 51.22 %; PWF 15.04 L/(m² h) at 1 bar", "source": "Mulyati et al. 2022", "doi": "10.3390/polym14010186"}, {"id": "mulyati-m3", "polymer": "PVDF", "grade": "Mw about 534000", "polymer_wt": 15.0, "solvent": "DMAc", "additive": "Tannic acid, 2 wt %", "nonsolvent": "water", "bath": "Distilled water", "form": "Flat sheet, wet thickness 300 µm", "structure": "Asymmetric, dense top layer and porous bottom layer", "result": "Porosity 68.08 %; PWF 50.9 L/(m² h) at 1 bar", "source": "Mulyati et al. 2022", "doi": "10.3390/polym14010186"}, {"id": "tufekci-1", "polymer": "PAN", "grade": "Sigma-Aldrich", "polymer_wt": 15.0, "solvent": "NMP", "additive": "none", "nonsolvent": "water", "bath": "Distilled water, after 10 s in air", "form": "Flat sheet, knife gap 200 µm", "structure": "Shown in SEM images only", "result": "Porosity 23 %; PWF 51.79 L/(m² h) at 600 mbar", "source": "Tüfekci et al. 2020", "doi": "10.3390/polym12102378"}, {"id": "tufekci-2", "polymer": "PAN", "grade": "Sigma-Aldrich", "polymer_wt": 10.0, "solvent": "NMP", "additive": "PVP, 8 wt %", "nonsolvent": "water", "bath": "Distilled water, after 10 s in air", "form": "Flat sheet, knife gap 200 µm", "structure": "Larger pores than without PVP", "result": "Porosity 51 %; PWF 91.48 L/(m² h) at 600 mbar", "source": "Tüfekci et al. 2020", "doi": "10.3390/polym12102378"}, {"id": "acarer-pan", "polymer": "PAN", "grade": "Mw 150000", "polymer_wt": 16.0, "solvent": "DMSO", "additive": "none", "nonsolvent": "water", "bath": "Distilled water", "form": "Flat sheet, blade 200 µm", "structure": "Porous structure from the surface to the bottom", "result": "PWF 299.8 L/(m² h) at 3 bar", "source": "Acarer et al. 2022", "doi": "10.3390/nano12213721"}, {"id": "yushkin-dmso", "polymer": "PAN", "grade": "Mw 118800", "polymer_wt": 15.0, "solvent": "DMSO", "additive": "none", "nonsolvent": "water", "bath": "Distilled water, 20 °C", "form": "Flat sheet, cast 200 µm", "structure": "Finger-like pores form within seconds of contact with water", "result": "Permeance 220 L/(m² h bar) at 5 bar; pore size 36 nm", "source": "Yushkin et al. 2022", "doi": "10.3390/polym14214603"}, {"id": "diwan-10", "polymer": "PAN", "grade": "Mw 150000", "polymer_wt": 10.0, "solvent": "DMF", "additive": "none", "nonsolvent": "water", "bath": "Deionised water", "form": "Flat sheet, 180 µm", "structure": "Macrovoids that shrink as the polymer content rises", "result": "Porosity 70 %", "source": "Diwan et al. 2023", "doi": "10.3390/membranes13050474"}];
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function recipeDope(r) {
+  const add = r.additive === 'none' ? '' : `, ${r.additive}`;
+  return `${r.polymer_wt} % ${r.polymer} (${r.grade}) in ${r.solvent}${add}`;
+}
+function buildLibrary() {
+  const sp = $('lib-p'), ss = $('lib-s');
+  [...new Set(RECIPES.map((r) => r.polymer))].forEach((k) => { const o = document.createElement('option'); o.value = k; o.textContent = k; sp.appendChild(o); });
+  [...new Set(RECIPES.map((r) => r.solvent))].forEach((k) => { const o = document.createElement('option'); o.value = k; o.textContent = k; ss.appendChild(o); });
+  const rows = RECIPES.map((r) => `<tr data-id="${esc(r.id)}"><td>${esc(r.polymer)}</td><td>${esc(recipeDope(r))}</td><td>${esc(r.bath)}</td>`
+    + `<td>${esc(r.form)}</td><td>${esc(r.structure)}</td><td>${esc(r.result)}</td>`
+    + `<td><a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">${esc(r.source)}</a></td>`
+    + `<td><a href="#recipe-${esc(r.id)}">Show</a></td></tr>`).join('');
+  $('lib-table').insertAdjacentHTML('beforeend', rows);
+  ['lib-p', 'lib-s', 'lib-a'].forEach((id) => $(id).addEventListener('change', filterLibrary));
+  filterLibrary();
+}
+function filterLibrary() {
+  const p = $('lib-p').value, s = $('lib-s').value, a = $('lib-a').value;
+  let n = 0;
+  for (const r of RECIPES) {
+    const ok = (!p || r.polymer === p) && (!s || r.solvent === s) && (!a || (a === 'none') === (r.additive === 'none'));
+    $('lib-table').querySelector(`tr[data-id="${r.id}"]`).style.display = ok ? '' : 'none';
+    if (ok) n++;
+  }
+  $('lib-count').textContent = `${n} of ${RECIPES.length} recipes shown.`;
+}
+function showRecipe(id) {
+  const r = RECIPES.find((x) => x.id === id);
+  if (!r) return false;
+  $('sel-p').value = r.polymer; $('sel-s').value = r.solvent; $('sel-n').value = r.nonsolvent;
+  $('sel-p').dispatchEvent(new Event('change'));
+  state.units = 'wt'; $('u-wt').checked = true;
+  $('d-p').value = r.polymer_wt.toFixed(1); $('d-n').value = '0.0'; $('b-s').value = '0.0';
+  readCast();
+  syncInputs();
+  redraw();
+  const left = [];
+  if (r.additive !== 'none') left.push(`the additive (${r.additive}) is counted as solvent`);
+  if (/ethanol|methanol|propanol/i.test(r.bath)) left.push(`the bath (${r.bath}) is drawn as pure water`);
+  $('lib-note').textContent = `Shown on the diagram: ${recipeDope(r)}, with a pure water bath (${r.source}).`
+    + (left.length ? ` In the model, ${left.join(' and ')}.` : '');
+  return true;
+}
+function recipeFromHash() {
+  const m = /^#recipe-(.+)$/.exec(location.hash);
+  if (m && showRecipe(decodeURIComponent(m[1]))) document.querySelector('.tool').scrollIntoView();
+}
+buildLibrary();
+window.addEventListener('hashchange', recipeFromHash);
+recipeFromHash();
 
 // ---------- Hansen distance, RED and stress cracking (polymer films on wafers) ----------
 const HANSEN = [{"name": "PMMA", "kind": "polymer", "d": [18.64, 10.52, 7.51], "R0": 8.59}, {"name": "ethanol", "kind": "liquid", "d": [15.8, 8.8, 19.4], "V": 58.39}, {"name": "methanol", "kind": "liquid", "d": [15.1, 12.3, 22.3], "V": 40.45}, {"name": "2-propanol", "kind": "liquid", "d": [15.8, 6.1, 16.4], "V": 76.95}, {"name": "water", "kind": "liquid", "d": [15.5, 16.0, 42.3], "V": 18.07}, {"name": "ethylene glycol", "kind": "liquid", "d": [17.0, 11.0, 26.0], "V": 55.92}, {"name": "n-heptane", "kind": "liquid", "d": [15.3, 0.0, 0.0], "V": 147.35}, {"name": "toluene", "kind": "liquid", "d": [18.0, 1.4, 2.0], "V": 106.89}, {"name": "butanone", "kind": "liquid", "d": [16.0, 9.0, 5.1], "V": 90.14}, {"name": "chloroform", "kind": "liquid", "d": [17.8, 3.1, 5.7], "V": 80.72}, {"name": "acetone", "kind": "liquid", "d": [15.5, 10.4, 7.0], "V": 74.08}, {"name": "THF", "kind": "liquid", "d": [16.8, 5.7, 8.0], "V": 81.11}, {"name": "NMP", "kind": "liquid", "d": [18.0, 12.3, 7.2], "V": 96.43}, {"name": "DMF", "kind": "liquid", "d": [17.4, 13.7, 11.3], "V": 77.43}, {"name": "DMAc", "kind": "liquid", "d": [16.8, 11.5, 10.2], "V": 92.98}, {"name": "DMSO", "kind": "liquid", "d": [18.4, 16.4, 10.2], "V": 71.03}];

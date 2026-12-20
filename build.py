@@ -20,11 +20,11 @@ META = {
     'title': 'Flory-Huggins ternary phase diagram calculator | Hashim Ishaque',
     'headline': 'Ternary phase diagrams for polymer, solvent and non-solvent systems',
     'description': ('Ternary phase diagrams for membrane casting: Flory-Huggins binodal, spinodal, tie-lines, '
-                    'dope cloud point and coagulation bath mixing line. CSV download.'),
+                    'dope cloud point, bath mixing line and 20 cited casting recipes.'),
     'image_alt': 'Ternary phase diagram of Torlon, NMP and 2-propanol with the binodal, the spinodal and tie-lines',
     'keywords': ('ternary phase diagram, Flory-Huggins, binodal, spinodal, tie-line, critical point, cloud point, '
                  'phase inversion, membrane casting, polymer solution, casting solution, coagulation bath, Hereon, PAN, PES, PVDF, PEI, macrovoids, porosity, PVP, PEG, CSV, '
-                 'Hansen solubility parameters, RED, environmental stress cracking, PMMA, wafer cleaning, particle removal'),
+                 'casting recipes, polysulfone, polyethersulfone, recipe library, Hansen solubility parameters, RED, environmental stress cracking, PMMA, wafer cleaning, particle removal'),
     'languages': ['JavaScript', 'Python'],
     'about': [
         ('Flory-Huggins solution theory', 'https://en.wikipedia.org/wiki/Flory%E2%80%93Huggins_solution_theory'),
@@ -133,6 +133,18 @@ def hansen():
     return out
 
 
+def recipes():
+    """Published casting recipes from data/recipes.csv, as a list of dicts with polymer_wt as a number."""
+    with open(here / 'data' / 'recipes.csv', encoding='utf-8') as f:
+        rows = [r for r in f if not r.startswith('#')]
+    out = []
+    for r in csv.DictReader(rows):
+        r = dict(r)
+        r['polymer_wt'] = float(r['polymer_wt'])
+        out.append(r)
+    return out
+
+
 def build(home, full):
     src = (here / 'solver.js').read_text(encoding='utf-8')
     solver = re.sub(r"\nif \(typeof module !== 'undefined'\) \{.*?\n\}\n", "\n", src, flags=re.S)
@@ -141,6 +153,7 @@ def build(home, full):
     page = page.replace('/*SOLVER*/', solver.strip())
     page = page.replace('/*CLOUDPOINTS*/', json.dumps(cloud_points()))
     page = page.replace('/*HANSEN*/', json.dumps(hansen()))
+    page = page.replace('/*RECIPES*/', json.dumps(recipes(), ensure_ascii=False).replace('</', '<\\/'))
     if not home.startswith('http'):
         page = page.replace('href="/*HOME*/" target="_blank" rel="noopener"', f'href="{home}"')
     page = page.replace('/*HOME*/', home)

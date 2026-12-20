@@ -201,5 +201,51 @@ for (const s of ['NMP', 'DMF']) {
   console.log(`Hansen: PMMA / ethanol Ra ${ra.toFixed(2)} MPa^1/2, RED ${red.toFixed(3)}, chi ${chi.toFixed(3)}; 2-propanol chi12 row reproduced to ${worst12.toFixed(3)}`);
   if (bad.length) { console.log('  problems: ' + bad.join('; ')); ok = false; }
 }
+// 8. Recipe library: the published recipes are complete, cited on the page and drawable in the calculator
+{
+  const bad = [];
+  const parseCSV = (line) => {
+    const out = []; let cur = '', q = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (q) { if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+      else if (ch === '"') q = true; else if (ch === ',') { out.push(cur); cur = ''; } else cur += ch;
+    }
+    out.push(cur); return out;
+  };
+  const lines = fs.readFileSync(__dirname + '/data/recipes.csv', 'utf8').split('\n').filter((l) => l && !l.startsWith('#'));
+  const head = parseCSV(lines[0]);
+  const R = lines.slice(1).map((l) => { const v = parseCSV(l); const o = {}; head.forEach((h, i) => (o[h] = v[i])); if (v.length !== head.length) bad.push(`row ${o.id} has ${v.length} fields`); return o; });
+  // the material tables and chi values exactly as written in the page
+  const tpl = fs.readFileSync(__dirname + '/template.html', 'utf8');
+  const grab = (name) => Function(`return ${new RegExp(`const ${name} = (\\{[\\s\\S]*?\\n\\});`).exec(tpl)[1]};`)();
+  const POL = grab('POLYMERS'), SOL = grab('SOLVENTS'), NON = grab('NONSOLVENTS'), X12 = grab('CHI12'), X13 = grab('CHI13'), X23 = grab('CHI23');
+  const ids = new Set();
+  let drawn = 0;
+  const lines8 = [];
+  for (const r of R) {
+    if (ids.has(r.id)) bad.push(`duplicate id ${r.id}`); ids.add(r.id);
+    for (const k of head) if (!r[k]) bad.push(`${r.id}: empty ${k}`);
+    if (!POL[r.polymer] || !SOL[r.solvent] || !NON[r.nonsolvent]) { bad.push(`${r.id}: system not in the calculator`); continue; }
+    const p = +r.polymer_wt / 100;
+    const add = r.additive === 'none' ? 0 : +(/([\d.]+) wt %/.exec(r.additive) || [0, NaN])[1] / 100;
+    if (!(p > 0.05 && p < 0.4) || !(add >= 0 && p + add < 1)) bad.push(`${r.id}: polymer ${r.polymer_wt} wt %, additive ${r.additive}`);
+    if (!/^10\.\d{4,9}\/\S+$/.test(r.doi) || !tpl.includes(`https://doi.org/${r.doi}`)) bad.push(`${r.id}: DOI ${r.doi} not in the References`);
+    // what the Show link puts on the diagram: dope of polymer in solvent, pure non-solvent bath
+    const rho = [NON[r.nonsolvent].rho, SOL[r.solvent].rho, POL[r.polymer].rho];
+    const dope = S.wtToVol([0, 1 - p, p], rho), bath = [1, 0, 0];
+    const B = S.traceBinodal(POL[r.polymer].n3, X12[r.nonsolvent][r.solvent], X13[r.nonsolvent][r.polymer], X23[r.solvent][r.polymer]);
+    const e = B && S.firstEntry(dope, bath, B.curve);
+    const back = S.volToWt(dope, rho);
+    if (Math.abs(back[2] - p) > 1e-12) bad.push(`${r.id}: wt % to vol % and back`);
+    // every recipe demixed in water, so the model must show a clear dope whose mixing line enters the two-phase region
+    if (e && e.t > 0) drawn++; else lines8.push(`  ${r.id}: ${!B ? 'no binodal' : !e ? 'mixing line misses the two-phase region' : 'dope already two-phase'}`);
+  }
+  if (R.length < 20) bad.push(`only ${R.length} recipes`);
+  if (drawn !== R.length) bad.push(`${R.length - drawn} recipes not drawn as demixing`);
+  console.log(`Recipe library: ${R.length} published recipes, ${drawn} drawn as a clear dope that demixes in water`);
+  if (lines8.length) console.log(lines8.join('\n'));
+  if (bad.length) { console.log('  problems: ' + bad.join('; ')); ok = false; }
+}
 console.log(ok ? 'All checks passed.' : 'Some checks failed.');
 process.exit(ok ? 0 : 1);
