@@ -5,7 +5,8 @@ A step is ticked here with the date it was merged.
 
 ## Planner for students
 Turn the page into a starting point for choosing a casting recipe. Every value is cited; nothing is invented.
-- [ ] Recipe library: a table of published casting recipes (polymer, dope, bath, form, reported structure, porosity or flux, source), about 20 to start for PES, PSf, PVDF and PAN, with filters and a link that shows a recipe on the diagram. Results are filled only from the source.
+- [x] Recipe library: a table of published casting recipes (polymer, dope, bath, form, reported structure, porosity or flux, source), about 20 to start for PES, PSf, PVDF and PAN, with filters and a link that shows a recipe on the diagram. Results are filled only from the source. (2026-12-20)
+  All 20 are flat sheets made by immersion in a water-based bath; no hollow-fibre recipe could be checked in an open full text. Two candidates were left out: Bano et al. 2023 (PVDF in acetone) gives the bath only as "60:40" without saying which part is acetone, and Dong et al. 2018 (PSf in DMAc) does not say which evaporation time its porosity belongs to.
 - [ ] Confidence label on every system (fitted to data, published parameters, rough estimate), shown next to the diagram and on every recipe.
 - [ ] Validation page: the model against published cloud points without refitting, one figure and one RMS per system. Systems that miss keep the rough-estimate label.
 - [ ] Weigh-out calculator: masses of polymer, additive, solvent and non-solvent for a chosen dope mass, and of solvent and non-solvent for the bath.

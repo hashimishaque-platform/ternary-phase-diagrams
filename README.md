@@ -35,6 +35,10 @@ error. Everything else comes from theory and handbook values: the
 Flory-Huggins model, interaction parameters estimated from published Hansen solubility parameters,
 and rough estimates for the other systems.
 
+`data/recipes.csv` holds 20 casting recipes copied from published papers, with the porosity, flux
+and structure those papers report and the DOI of each source. They are shown in the Recipe library
+for reference and are not used in any calculation.
+
 ## What it does
 
 - Traces the binodal by solving for equal chemical potentials in both phases, one tie-line at a
@@ -52,6 +56,9 @@ and rough estimates for the other systems.
   sponge-like), each with its source, and names a tendency when they agree.
 - Recipe suggestions for a target structure: a lower limit on polymer content and upper limits on
   bath solvent and dope non-solvent from the diagram, plus cited directions for each setting.
+- Recipe library: 20 published casting recipes for PES, PSf, PVDF and PAN (dope, bath, film,
+  reported structure, porosity or flux, source), in `data/recipes.csv`. The table can be filtered by
+  polymer, solvent and additive, and a link on each row shows the recipe on the diagram.
 - Porosity: no predictive formula was found for these systems, so the page says so and measures
   porosity from wet and dry masses instead. A section summarises the published effects of PVP and
   PEG.
